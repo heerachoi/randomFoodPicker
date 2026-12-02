@@ -1009,3 +1009,11 @@ if (isConfigured) {
       toast(describeError(error));
     });
 }
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      /* Ignore SW registration failures in unsupported or private contexts. */
+    });
+  });
+}
